@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Plan SOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose:#d94f6e;--rose-lt:#fce8ed;
+  --teal:#2a9d8f;--teal-lt:#e0f5f3;
+  --amber:#e07b39;--amber-lt:#fef0e6;
+  --sage:#4a7c59;--sage-lt:#e8f2eb;
+  --purple:#7952cc;--purple-lt:#f0eaff;
+  --blue:#3a86b8;--blue-lt:#e8f2fa;
+  --ink:#1a1a2e;--border:#e8e4df;--bg:#f0ede8;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--ink);min-height:100vh;}
+.screen{display:none;padding:14px 14px 95px;}
+.screen.active{display:block;}
+
+/* NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:var(--ink);display:flex;padding-bottom:env(safe-area-inset-bottom);}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 2px 7px;background:none;border:none;color:rgba(255,255,255,.35);font-size:8px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;gap:3px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.nb .ic{font-size:18px;}
+.nb.on{color:#fff;}
+
+/* CARDS & BASICS */
+.card{background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);margin-bottom:9px;}
+.hdr{background:linear-gradient(135deg,var(--rose),#a83050);border-radius:14px;padding:15px 17px;margin-bottom:12px;color:#fff;position:relative;overflow:hidden;}
+.hdr::after{content:'';position:absolute;top:-15px;right:-15px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.07);}
+.hdr h1{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;}
+.hdr .sub{font-size:11.5px;opacity:.8;margin-top:2px;}
+.hdr .ps{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;}
+.hdr .p{background:rgba(255,255,255,.18);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:600;}
+.stit{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;margin-bottom:12px;}
+.spill{display:inline-block;background:var(--rose);color:#fff;border-radius:20px;padding:3px 11px;font-size:10px;font-weight:700;margin-bottom:8px;}
+
+/* WEEK SELECTOR */
+.wsel{display:flex;gap:0;margin-bottom:12px;background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.wbtn{flex:1;padding:9px 4px;background:none;border:none;font-size:12px;font-weight:600;cursor:pointer;color:#888;font-family:'DM Sans',sans-serif;text-align:center;border-right:1px solid var(--border);}
+.wbtn:last-child{border-right:none;}
+.wbtn.on{background:var(--rose);color:#fff;}
+
+/* DAY CHIPS */
+.dsel{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;margin-bottom:11px;scrollbar-width:none;}
+.dsel::-webkit-scrollbar{display:none;}
+.dc{flex-shrink:0;background:#fff;border:2px solid var(--border);border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;}
+.dc.on{background:var(--rose);border-color:var(--rose);color:#fff;}
+
+/* PROGRESS */
+.prog-box{background:#fff;border-radius:13px;padding:13px;margin-bottom:11px;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.prog-box h3{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:10px;}
+.mp{margin-bottom:7px;}
+.mpt{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:3px;}
+.mb{height:7px;border-radius:8px;background:#eee;overflow:hidden;}
+.mf{height:100%;border-radius:8px;transition:width .5s;}
+.fp{background:var(--rose);}.fc{background:var(--teal);}.ff{background:var(--amber);}.ffi{background:var(--sage);}.fk{background:var(--purple);}
+
+/* MEAL CARDS */
+.mc{background:#fff;border-radius:13px;margin-bottom:9px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.mch{display:flex;align-items:center;padding:12px 13px;gap:9px;cursor:pointer;}
+.mem{font-size:20px;flex-shrink:0;}
+.mlb{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;flex:1;}
+.mkc{font-size:11px;color:#999;font-weight:600;}
+.mck{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;flex-shrink:0;background:#fff;transition:all .15s;}
+.mck.on{background:var(--sage);border-color:var(--sage);color:#fff;}
+.mb2{padding:0 13px 13px;display:none;}
+.mb2.open{display:block;}
+.wt{background:#fffbf0;border:1px solid #f5d878;border-radius:7px;padding:5px 9px;font-size:11px;color:#7a5a00;margin-bottom:8px;}
+.ir{display:flex;align-items:center;padding:7px 8px;border-radius:8px;margin:2px 0;cursor:pointer;border:1.5px solid transparent;gap:4px;transition:all .12s;}
+.ir:active{background:#f5f5f5;}
+.ir.sw{background:var(--teal-lt);border-color:var(--teal);}
+.in{font-size:13px;font-weight:600;flex:1;}
+.ia{font-size:11.5px;color:#888;}
+.iico{font-size:12px;opacity:.25;flex-shrink:0;}
+.ir.sw .in{color:var(--teal);}.ir.sw .iico{opacity:1;}
+.macs{display:flex;gap:3px;flex-wrap:wrap;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border);}
+.ch{border-radius:20px;padding:2px 7px;font-size:10px;font-weight:700;}
+.ch.p{background:var(--rose-lt);color:var(--rose);}.ch.c{background:var(--teal-lt);color:var(--teal);}.ch.f{background:var(--amber-lt);color:var(--amber);}.ch.fi{background:var(--sage-lt);color:var(--sage);}.ch.k{background:#f0f0f0;color:#555;}
+.hint{font-size:10px;color:#ccc;margin-top:5px;text-align:center;font-style:italic;}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end;}
+.ov.open{display:flex;}
+.sh{background:#fff;border-radius:20px 20px 0 0;padding:18px 15px 38px;width:100%;max-height:88vh;overflow-y:auto;animation:su .25s ease;}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhd{width:38px;height:4px;background:#ddd;border-radius:4px;margin:0 auto 14px;}
+.mtit{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:2px;}
+.msub{font-size:11px;color:#888;margin-bottom:12px;line-height:1.5;}
+.sopt{background:#fafaf8;border:2px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer;transition:all .14s;}
+.sopt.sel{border-color:var(--teal);background:var(--teal-lt);}
+.sopt .sn{font-weight:700;font-size:13px;}
+.sopt .sm{font-size:10.5px;color:#777;margin-top:2px;}
+.sbad{display:inline-block;background:#fff3cd;color:#7a4f00;border-radius:9px;padding:1px 5px;font-size:9px;font-weight:700;margin-left:4px;vertical-align:middle;}
+.mapp{width:100%;margin-top:10px;padding:13px;border-radius:11px;background:var(--teal);border:none;color:#fff;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.mcan{width:100%;margin-top:7px;padding:11px;border-radius:11px;background:none;border:2px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;color:#888;}
+
+/* COMPRA */
+.plday{background:#fff;border-radius:13px;margin-bottom:8px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.pldh{display:flex;align-items:center;padding:11px 13px;cursor:pointer;gap:8px;}
+.pldl{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;flex:1;}
+.plarr{font-size:12px;color:#bbb;transition:transform .2s;}
+.plarr.fl{transform:rotate(180deg);}
+.plmls{padding:0 13px 10px;display:none;}
+.plmls.open{display:block;}
+.plmr{display:flex;align-items:center;padding:6px 0;border-bottom:1px solid #f5f0eb;gap:7px;}
+.plmr:last-child{border-bottom:none;}
+.plmn{font-size:13px;font-weight:600;flex:1;}
+.plmv{font-size:11px;color:var(--teal);font-weight:700;background:var(--teal-lt);padding:3px 9px;border-radius:7px;cursor:pointer;border:1.5px solid var(--teal);white-space:nowrap;}
+.plmv.sw{background:var(--purple-lt);border-color:var(--purple);color:var(--purple);}
+.gbtn{width:100%;padding:13px;border-radius:11px;background:var(--ink);border:none;color:#fff;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:7px;}
+.cpbtn{width:100%;padding:13px;border-radius:11px;background:var(--sage);border:none;color:#fff;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:7px;}
+.bkbtn{width:100%;padding:10px;border-radius:11px;background:none;border:2px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;color:#888;margin-bottom:12px;}
+.catb{background:#fff;border-radius:13px;margin-bottom:9px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.cath{padding:10px 13px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;}
+.catitems{padding:0 13px 9px;}
+.shr{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #f5f0eb;cursor:pointer;}
+.shr:last-child{border-bottom:none;}
+.shck{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s;}
+.shck.on{background:var(--sage);border-color:var(--sage);color:#fff;}
+.shnm{font-size:13px;font-weight:500;flex:1;}.shnm.x{text-decoration:line-through;color:#bbb;}
+.shqt{font-size:11px;color:#999;font-weight:600;text-align:right;min-width:52px;}
+
+/* INTERCAMBIOS */
+.itabs{display:flex;gap:5px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none;padding-bottom:2px;}
+.itabs::-webkit-scrollbar{display:none;}
+.itab{flex-shrink:0;padding:6px 12px;border-radius:20px;border:2px solid var(--border);background:#fff;font-size:11.5px;font-weight:600;cursor:pointer;}
+.itab.on{border-color:var(--rose);background:var(--rose);color:#fff;}
+.iinfo{border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:11.5px;font-weight:600;}
+.itable{background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.ith{display:flex;padding:7px 11px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#fff;}
+/* editable table rows */
+.erow{display:flex;align-items:center;padding:6px 11px;border-bottom:1px solid #f5f0eb;gap:5px;}
+.erow:last-child{border-bottom:none;}
+.ei{border:none;background:none;outline:none;font-family:'DM Sans',sans-serif;color:var(--ink);padding:2px 3px;border-radius:4px;min-width:0;}
+.ei:focus{background:#f5f5f5;}
+.ei-name{flex:2;font-size:12.5px;font-weight:600;}
+.ei-qty{flex:1.2;font-size:12px;font-weight:600;text-align:center;}
+.ei-num{flex:1;font-size:12px;font-weight:600;text-align:center;}
+.ei-star{background:none;border:none;font-size:14px;cursor:pointer;flex-shrink:0;opacity:.3;padding:0 2px;}
+.ei-star.on{opacity:1;}
+.del-btn{background:none;border:none;color:#ddd;font-size:15px;cursor:pointer;flex-shrink:0;padding:0 1px;}
+.del-btn:hover{color:var(--rose);}
+.add-row{display:flex;gap:6px;padding:8px 11px;border-top:2px dashed var(--border);align-items:center;flex-wrap:wrap;}
+.add-inp{font-size:12px;padding:6px 9px;border-radius:8px;border:1.5px solid var(--border);background:#fafaf8;outline:none;font-family:'DM Sans',sans-serif;}
+.add-inp:focus{border-color:var(--teal);}
+.add-btn{padding:7px 11px;border-radius:8px;background:var(--teal);border:none;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.inote{background:#fffbf0;border:1px solid #f5d878;border-radius:11px;padding:11px;margin-top:10px;font-size:11px;color:#6b4f12;line-height:1.7;}
+
+/* SUPLEMENTOS */
+.sup-slot{background:#fff;border-radius:13px;margin-bottom:9px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.05);}
+.sup-slot-hdr{display:flex;align-items:center;padding:11px 13px;gap:9px;cursor:pointer;}
+.sup-slot-ico{font-size:20px;flex-shrink:0;}
+.sup-slot-lbl{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;flex:1;}
+.sup-slot-cnt{font-size:11px;color:#999;font-weight:600;}
+.sup-slot-body{padding:0 13px 12px;display:none;}
+.sup-slot-body.open{display:block;}
+.sup-item{display:flex;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f5f0eb;gap:9px;}
+.sup-item:last-child{border-bottom:none;}
+.sup-chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer;margin-top:2px;transition:all .15s;}
+.sup-chk.on{background:var(--purple);border-color:var(--purple);color:#fff;}
+.sup-info{flex:1;}
+.sup-name{font-size:13px;font-weight:700;}
+.sup-dose{font-size:11px;color:var(--purple);font-weight:600;margin-top:1px;}
+.sup-desc{font-size:11px;color:#888;margin-top:2px;line-height:1.4;}
+.sup-edit-btn{background:none;border:none;font-size:14px;color:#ccc;cursor:pointer;flex-shrink:0;padding:2px;}
+.sup-edit-btn:hover{color:var(--amber);}
+.sup-del-btn{background:none;border:none;font-size:14px;color:#ccc;cursor:pointer;flex-shrink:0;padding:2px;}
+.sup-del-btn:hover{color:var(--rose);}
+.add-sup-btn{width:100%;margin-top:8px;padding:9px;border-radius:9px;background:var(--purple-lt);border:1.5px dashed var(--purple);color:var(--purple);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
+/* supp form inside modal */
+.form-row{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.form-label{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.3px;}
+.form-inp{padding:10px 12px;border-radius:9px;border:1.5px solid var(--border);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;background:#fafaf8;}
+.form-inp:focus{border-color:var(--purple);}
+.form-inp.ta{min-height:64px;resize:none;}
+.slot-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.slot-chip{padding:6px 12px;border-radius:20px;border:2px solid var(--border);background:#fff;font-size:12px;font-weight:600;cursor:pointer;}
+.slot-chip.on{background:var(--purple);border-color:var(--purple);color:#fff;}
+.mapp-purple{width:100%;margin-top:10px;padding:13px;border-radius:11px;background:var(--purple);border:none;color:#fff;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+
+/* TOAST & SAVE INDICATOR */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;}
+.toast.on{opacity:1;}
+
+/* ACTION BUTTONS ROW */
+.action-row{display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap;}
+.act-btn{flex:1;min-width:120px;padding:11px 8px;border-radius:11px;border:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
+.act-btn.clear{background:#fff3f3;color:var(--rose);border:1.5px solid #ffd0d8;}
+
+.act-btn.pdf{background:var(--sage-lt);color:var(--sage);border:1.5px solid #a8cdb4;}
+
+/* SUPLEMENTOS — simplified (no weeks/days, just daily checklist) */
+.supl-reset{width:100%;padding:9px;border-radius:9px;background:#fff;border:1.5px solid var(--border);color:#999;font-size:12px;font-weight:600;cursor:pointer;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:5px;}
+.supl-prog{background:var(--purple-lt);border-radius:10px;padding:8px 13px;margin-bottom:13px;display:flex;align-items:center;gap:10px;}
+.supl-prog-bar{flex:1;height:8px;border-radius:8px;background:rgba(121,82,204,.2);overflow:hidden;}
+.supl-prog-fill{height:100%;border-radius:8px;background:var(--purple);transition:width .4s;}
+.supl-prog-txt{font-size:11px;font-weight:700;color:var(--purple);white-space:nowrap;}
+
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- SWAP MODAL -->
+<div id="swapModal" class="ov" onclick="if(event.target===this)closeSwap()">
+  <div class="sh">
+    <div class="mhd"></div>
+    <div class="mtit" id="swapTitle"></div>
+    <div class="msub" id="swapSub"></div>
+    <div id="swapOpts"></div>
+    <button class="mapp" onclick="applySwap()">✓ Aplicar cambio</button>
+    <button class="mcan" onclick="closeSwap()">Cancelar</button>
+  </div>
+</div>
+
+<!-- SUPP MODAL -->
+<div id="suppModal" class="ov" onclick="if(event.target===this)closeSuppModal()">
+  <div class="sh">
+    <div class="mhd"></div>
+    <div class="mtit" id="suppModalTitle">Añadir suplemento</div>
+    <div class="form-row"><div class="form-label">Nombre</div><input class="form-inp" id="sform-name" placeholder="Ej. Inositol, Magnesio..."></div>
+    <div class="form-row"><div class="form-label">Dosis</div><input class="form-inp" id="sform-dose" placeholder="Ej. 2g, 400mg, 1 cápsula..."></div>
+    <div class="form-row"><div class="form-label">Función / descripción</div><textarea class="form-inp ta" id="sform-desc" placeholder="Ej. Mejora resistencia a la insulina, regula el ciclo..."></textarea></div>
+    <div class="form-row">
+      <div class="form-label">Momento del día</div>
+      <div class="slot-chips" id="sform-slots">
+        <div class="slot-chip" data-slot="morning" onclick="toggleSlotChip(this)">🌅 Mañana</div>
+        <div class="slot-chip" data-slot="noon" onclick="toggleSlotChip(this)">☀️ Mediodía</div>
+        <div class="slot-chip" data-slot="afternoon" onclick="toggleSlotChip(this)">🌤 Tarde</div>
+        <div class="slot-chip" data-slot="night" onclick="toggleSlotChip(this)">🌙 Noche</div>
+      </div>
+    </div>
+    <button class="mapp-purple" onclick="saveSuppForm()">Guardar suplemento</button>
+    <button class="mcan" onclick="closeSuppModal()">Cancelar</button>
+  </div>
+</div>
+
+<!-- HOY -->
+<div id="s-hoy" class="screen active">
+  <div class="hdr">
+    <h1>Plan SOP 🌿</h1>
+    <div class="sub">Fase 1 · Vegetariana · ~1.930 kcal/día</div>
+    <div class="ps"><span class="p">💪 ~150g prot</span><span class="p">🌿 ~45g fibra</span><span class="p">🔥 ~1.930 kcal</span></div>
+  </div>
+  <div class="wsel" id="wsel-hoy"></div>
+  <div class="dsel" id="dsel"></div>
+  <div class="action-row">
+    <button class="act-btn clear" onclick="clearWeek('hoy')">↺ Reset semana</button>
+  </div>
+  <div class="prog-box">
+    <h3>📊 Progreso de hoy</h3>
+    <div class="mp"><div class="mpt"><span>Proteína</span><span id="pp">0/150g</span></div><div class="mb"><div class="mf fp" id="bp" style="width:0%"></div></div></div>
+    <div class="mp"><div class="mpt"><span>Carbohidratos</span><span id="pc">0/168g</span></div><div class="mb"><div class="mf fc" id="bc" style="width:0%"></div></div></div>
+    <div class="mp"><div class="mpt"><span>Grasa</span><span id="pf">0/79g</span></div><div class="mb"><div class="mf ff" id="bf" style="width:0%"></div></div></div>
+    <div class="mp"><div class="mpt"><span>Fibra</span><span id="pfi">0/45g</span></div><div class="mb"><div class="mf ffi" id="bfi" style="width:0%"></div></div></div>
+    <div class="mp"><div class="mpt"><span>Calorías</span><span id="pk">0/1930 kcal</span></div><div class="mb"><div class="mf fk" id="bk" style="width:0%"></div></div></div>
+  </div>
+  <div id="meals"></div>
+</div>
+
+<!-- COMPRA -->
+<div id="s-compra" class="screen">
+  <div class="stit">🛒 Lista de la compra</div>
+  <div class="wsel" id="wsel-compra"></div>
+  <div id="step1">
+    <div class="spill">Paso 1 · Planifica tu semana</div>
+    <p style="font-size:12px;color:#888;margin-bottom:11px">Toca la cantidad de cada ingrediente para cambiarlo. Los cambios en «Hoy» se reflejan automáticamente.</p>
+    <div class="action-row">
+      <button class="act-btn clear" onclick="clearWeek('compra')">↺ Reset semana</button>
+    </div>
+    <div id="planner"></div>
+    <button class="gbtn" onclick="generateList()">🛒 Generar lista con gramos</button>
+  </div>
+  <div id="step2" style="display:none">
+    <div class="spill">Paso 2 · Lista generada</div>
+    <button class="act-btn pdf" style="width:100%;margin-bottom:8px;min-width:unset;padding:13px;" onclick="exportPDF()">📄 Exportar lista PDF</button>
+    <button class="bkbtn" onclick="backToPlanner()">← Volver a planificar</button>
+    <div id="shopList"></div>
+  </div>
+</div>
+
+<!-- INTERCAMBIOS -->
+<div id="s-inter" class="screen">
+  <div class="stit">🔄 Listas de intercambio</div>
+  <p style="font-size:12px;color:#888;margin-bottom:11px">Edita ingredientes en cada categoría. Los cambios actualizan los menús de «Hoy» y la lista de la compra.</p>
+  <div class="itabs" id="itabs"></div>
+  <div id="icontent"></div>
+</div>
+
+<!-- SUPLEMENTOS -->
+<div id="s-supl" class="screen">
+  <div class="stit">💊 Suplementos diarios</div>
+  <p style="font-size:12px;color:#888;margin-bottom:10px">Marca cada suplemento cuando lo tomes. El checklist se reinicia cada día automáticamente.</p>
+  <div class="supl-prog"><div class="supl-prog-bar"><div class="supl-prog-fill" id="supl-prog-fill" style="width:0%"></div></div><div class="supl-prog-txt" id="supl-prog-txt">0 / 0 tomados</div></div>
+  <button class="supl-reset" onclick="resetSuppChecks()">↺ Reiniciar checklist de hoy</button>
+  <div id="supl-slots"></div>
+</div>
+
+<nav class="bnav">
+  <button class="nb on"  onclick="nav('hoy',this)"><span class="ic">📅</span>Hoy</button>
+  <button class="nb" onclick="nav('compra',this)"><span class="ic">🛒</span>Compra</button>
+  <button class="nb" onclick="nav('inter',this)"><span class="ic">🔄</span>Cambios</button>
+  <button class="nb" onclick="nav('supl',this)"><span class="ic">💊</span>Suplementos</button>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════
+// POOLS  (ingredient master lists — editable)
+// ═══════════════════════════════════════════
+const DEFAULT_POOLS = {
+  pl:{label:'🥛 Lácteos & Huevos',color:'var(--rose)',bg:'var(--rose-lt)',
+    items:[
+      {n:'Skyr',          a:'200 g',g:200,p:22,c:8, f:0, fi:0,k:124,s:false},
+      {n:'Yogur griego',  a:'200 g',g:200,p:20,c:7, f:5, fi:0,k:155,s:false},
+      {n:'Cottage',       a:'200 g',g:200,p:24,c:5, f:5, fi:0,k:164,s:false},
+      {n:'Huevos L',      a:'3 uds',g:180,p:19,c:1, f:14,fi:0,k:205,s:false},
+      {n:'Claras (brik)', a:'200 g',g:200,p:22,c:2, f:0, fi:0,k:97, s:false},
+      {n:'Mozzarella light',a:'120 g',g:120,p:24,c:2,f:8,fi:0,k:180,s:false},
+    ]},
+  pv:{label:'🌱 Proteína Vegetal',color:'#c0435a',bg:'#fce8ed',
+    items:[
+      {n:'Tofu firme',    a:'180 g',g:180,p:22,c:3, f:9, fi:1,k:190,s:true},
+      {n:'Tempeh',        a:'120 g',g:120,p:21,c:8, f:10,fi:4,k:196,s:true},
+      {n:'Edamame',       a:'200 g',g:200,p:20,c:12,f:8, fi:6,k:204,s:true},
+      {n:'Seitán',        a:'100 g',g:100,p:25,c:4, f:2, fi:2,k:120,s:true},
+      {n:'Proteína vegetal en polvo',a:'30 g',g:30,p:24,c:4,f:2,fi:1,k:125,s:false},
+      {n:'Quorn filete',  a:'100 g',g:100,p:18,c:4, f:4, fi:4,k:120,s:true},
+    ]},
+  lg:{label:'🫘 Legumbres',color:'var(--amber)',bg:'var(--amber-lt)',
+    items:[
+      {n:'Lentejas cocidas', a:'220 g',g:220,p:18,c:30,f:1,fi:10,k:216,s:true},
+      {n:'Garbanzos cocidos',a:'200 g',g:200,p:17,c:36,f:3,fi:10,k:240,s:true},
+      {n:'Alubias negras',   a:'200 g',g:200,p:17,c:28,f:2,fi:12,k:212,s:true},
+      {n:'Alubias blancas',  a:'200 g',g:200,p:15,c:30,f:1,fi:10,k:220,s:false},
+    ]},
+  ce:{label:'🌾 Cereales & Hidratos',color:'#b8860b',bg:'#fff8e1',
+    items:[
+      {n:'Avena',            a:'50 g', g:50, p:7, c:30,f:3,fi:4,k:155,s:true},
+      {n:'Quinoa cocida',    a:'120 g',g:120,p:5, c:27,f:2,fi:3,k:148,s:true},
+      {n:'Arroz integral',   a:'120 g',g:120,p:3, c:28,f:1,fi:2,k:132,s:false},
+      {n:'Trigo sarraceno',  a:'120 g',g:120,p:5, c:26,f:1,fi:3,k:132,s:false},
+      {n:'Boniato',          a:'150 g',g:150,p:2, c:30,f:0,fi:4,k:132,s:true},
+      {n:'Pan masa madre',   a:'70 g', g:70, p:5, c:32,f:1,fi:3,k:162,s:false},
+      {n:'Pasta integral',   a:'70 g', g:70, p:8, c:46,f:2,fi:6,k:245,s:false},
+    ]},
+  vd:{label:'🥦 Verduras',color:'var(--sage)',bg:'var(--sage-lt)',
+    items:[
+      {n:'Espinacas + tomate',      a:'250 g',g:250,p:4,c:6, f:1,fi:3,k:45, s:false},
+      {n:'Brócoli + coliflor',      a:'250 g',g:250,p:5,c:8, f:1,fi:6,k:58, s:true},
+      {n:'Calabacín + pimiento',    a:'250 g',g:250,p:3,c:9, f:1,fi:4,k:52, s:false},
+      {n:'Berenjena + champiñones', a:'250 g',g:250,p:4,c:8, f:1,fi:5,k:48, s:false},
+      {n:'Espárragos + champiñones',a:'250 g',g:250,p:4,c:7, f:1,fi:4,k:47, s:false},
+      {n:'Brócoli + espinacas',     a:'250 g',g:250,p:6,c:7, f:1,fi:6,k:52, s:true},
+      {n:'Calabacín + tomate',      a:'250 g',g:250,p:3,c:8, f:1,fi:3,k:46, s:false},
+      {n:'Pimiento + berenjena',    a:'250 g',g:250,p:3,c:10,f:1,fi:4,k:54, s:false},
+      {n:'Brócoli + zanahoria',     a:'250 g',g:250,p:4,c:10,f:1,fi:5,k:60, s:false},
+    ]},
+  fr:{label:'🍓 Fruta',color:'#c0435a',bg:'#fce8ed',
+    items:[
+      {n:'Frambuesas', a:'120 g',g:120,p:1,c:10,f:0,fi:6,k:48, s:true},
+      {n:'Arándanos',  a:'100 g',g:100,p:1,c:12,f:0,fi:3,k:57, s:true},
+      {n:'Fresas',     a:'150 g',g:150,p:1,c:11,f:0,fi:2,k:52, s:true},
+      {n:'Manzana',    a:'120 g',g:120,p:0,c:14,f:0,fi:2,k:59, s:false},
+      {n:'Kiwi',       a:'120 g',g:120,p:1,c:14,f:0,fi:2,k:61, s:false},
+      {n:'Pera',       a:'120 g',g:120,p:0,c:15,f:0,fi:3,k:62, s:false},
+    ]},
+  gr:{label:'🥑 Grasas Saludables',color:'var(--teal)',bg:'var(--teal-lt)',
+    items:[
+      {n:'AOVE',              a:'10 g',g:10, p:0,c:0,f:10,fi:0,k:90, s:false},
+      {n:'Aguacate',          a:'50 g',g:50, p:1,c:3, f:8,fi:3,k:80, s:false},
+      {n:'Almendras',         a:'20 g',g:20, p:4,c:3, f:12,fi:2,k:116,s:false},
+      {n:'Nueces',            a:'20 g',g:20, p:3,c:2, f:14,fi:1,k:131,s:true},
+      {n:'Tahini',            a:'15 g',g:15, p:3,c:2, f:8, fi:1,k:97, s:false},
+      {n:'Semillas chía',     a:'15 g',g:15, p:2,c:4, f:5, fi:5,k:72, s:true},
+      {n:'Semillas lino',     a:'15 g',g:15, p:2,c:3, f:6, fi:4,k:78, s:true},
+      {n:'Semillas calabaza', a:'20 g',g:20, p:4,c:2, f:9, fi:1,k:109,s:true},
+    ]},
+};
+
+// BASE PLAN — uses pool indices. [t=poolKey, i=itemIndex, a=amount override, g=grams override]
+const BASE_PLAN = {
+  Lunes:[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:0},{t:'ce',i:0,a:'35 g',g:35},{t:'fr',i:2},{t:'gr',i:5,a:'10 g',g:10}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:3},{t:'gr',i:2,a:'15 g',g:15}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'pv',i:0},{t:'lg',i:0,a:'110 g',g:110},{t:'ce',i:1},{t:'vd',i:0},{t:'gr',i:0},{t:'fr',i:4}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:2,a:'150 g',g:150},{t:'gr',i:3,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:1},{t:'pl',i:3,a:'2 uds',g:120},{t:'vd',i:2},{t:'gr',i:1,a:'40 g',g:40},{t:'pl',i:1,a:'150 g',g:150}]}
+  ],
+  Martes:[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:1},{t:'ce',i:0,a:'35 g',g:35},{t:'fr',i:1},{t:'gr',i:6,a:'15 g',g:15}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:5},{t:'gr',i:3,a:'15 g',g:15}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'lg',i:1},{t:'pv',i:2,a:'100 g',g:100},{t:'ce',i:4},{t:'vd',i:8},{t:'gr',i:4},{t:'fr',i:2}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:0},{t:'gr',i:2,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:0},{t:'pl',i:4,a:'150 g',g:150},{t:'vd',i:4},{t:'gr',i:0},{t:'pl',i:1,a:'150 g',g:150}]}
+  ],
+  'Miércoles':[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:2},{t:'ce',i:0,a:'35 g',g:35},{t:'fr',i:0},{t:'gr',i:5,a:'10 g',g:10}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:4},{t:'gr',i:7,a:'15 g',g:15}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'pv',i:1},{t:'pl',i:3,a:'2 uds',g:120},{t:'ce',i:4},{t:'vd',i:5},{t:'gr',i:0},{t:'fr',i:3}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:0},{t:'gr',i:3,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:2},{t:'pl',i:4,a:'100 g',g:100},{t:'vd',i:7},{t:'gr',i:1,a:'50 g',g:50},{t:'pl',i:1,a:'150 g',g:150}]}
+  ],
+  Jueves:[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:0},{t:'ce',i:5,a:'35 g',g:35},{t:'fr',i:1},{t:'gr',i:6,a:'15 g',g:15}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:2,a:'150 g',g:150},{t:'gr',i:2,a:'15 g',g:15}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'lg',i:2},{t:'pv',i:0,a:'80 g',g:80},{t:'ce',i:1},{t:'vd',i:5},{t:'gr',i:0},{t:'fr',i:5}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:2,a:'150 g',g:150},{t:'gr',i:3,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:1},{t:'pl',i:3,a:'2 uds',g:120},{t:'vd',i:6},{t:'gr',i:1,a:'40 g',g:40},{t:'pl',i:1,a:'150 g',g:150}]}
+  ],
+  Viernes:[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:0},{t:'ce',i:0,a:'35 g',g:35},{t:'fr',i:0},{t:'gr',i:5,a:'10 g',g:10}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:4},{t:'gr',i:2,a:'15 g',g:15}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'lg',i:0,a:'220 g',g:220},{t:'pv',i:0,a:'80 g',g:80},{t:'ce',i:2},{t:'vd',i:7},{t:'gr',i:0},{t:'fr',i:3}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:1},{t:'gr',i:3,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:1},{t:'pl',i:4,a:'150 g',g:150},{t:'vd',i:5},{t:'gr',i:1,a:'40 g',g:40},{t:'pl',i:2,a:'100 g',g:100}]}
+  ],
+  'Sábado':[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:2},{t:'ce',i:0,a:'35 g',g:35},{t:'fr',i:1,a:'100 g',g:100},{t:'gr',i:7,a:'15 g',g:15}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:2,a:'150 g',g:150},{t:'gr',i:3,a:'20 g',g:20}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'pv',i:2},{t:'pl',i:3,a:'2 uds',g:120},{t:'ce',i:2},{t:'vd',i:1},{t:'gr',i:4},{t:'fr',i:5}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:0},{t:'gr',i:2,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:0},{t:'pl',i:4,a:'100 g',g:100},{t:'vd',i:2},{t:'gr',i:0},{t:'pl',i:1,a:'150 g',g:150}]}
+  ],
+  Domingo:[
+    {id:'des',lb:'Desayuno',em:'☀️',water:false,ings:[{t:'pl',i:0},{t:'ce',i:0,a:'35 g',g:35},{t:'fr',i:0,a:'120 g',g:120},{t:'gr',i:5,a:'10 g',g:10}]},
+    {id:'med',lb:'Media mañana',em:'🍎',water:false,ings:[{t:'fr',i:3},{t:'gr',i:2,a:'15 g',g:15}]},
+    {id:'com',lb:'Comida',em:'🍽️',water:true,ings:[{t:'lg',i:1},{t:'pv',i:1,a:'80 g',g:80},{t:'ce',i:4},{t:'vd',i:0},{t:'gr',i:0},{t:'fr',i:4}]},
+    {id:'mer',lb:'Merienda',em:'🧀',water:false,ings:[{t:'pl',i:2,a:'150 g',g:150},{t:'gr',i:3,a:'15 g',g:15}]},
+    {id:'cen',lb:'Cena',em:'🌙',water:true,ings:[{t:'pv',i:0},{t:'pl',i:3,a:'2 uds',g:120},{t:'vd',i:3},{t:'gr',i:1,a:'40 g',g:40},{t:'pl',i:1,a:'150 g',g:150}]}
+  ]
+};
+
+const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const TAB_KEYS = ['pl','pv','lg','ce','vd','fr','gr'];
+const WEEK_NAMES = ['Semana 1','Semana 2'];
+const SLOT_META = {morning:{lbl:'Mañana',em:'🌅'},noon:{lbl:'Mediodía',em:'☀️'},afternoon:{lbl:'Tarde',em:'🌤'},night:{lbl:'Noche',em:'🌙'}};
+
+// ═══════════════════════════════════════════
+// STATE — loaded from localStorage or defaults
+// ═══════════════════════════════════════════
+let pools, swapState, checked, supps, suppChecked, shopChecked;
+let activeWeek = 0; // 0 or 1
+let activeDay = DAYS[new Date().getDay()===0?6:new Date().getDay()-1];
+let activeSuplDay = activeDay;
+let activeTab = 'pl';
+let swapCtx = null;
+let swapSel = null;
+let suppEditIdx = null; // null=new, number=editing index
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('sop_state') || '{}');
+    pools = saved.pools || JSON.parse(JSON.stringify(DEFAULT_POOLS));
+    // Per-week swap state: swapState[week][day][mi][ii] = {t,i,a?,g?}
+    swapState = saved.swapState || [{},{}];
+    checked = saved.checked || [{},{}];
+    supps = saved.supps || {
+      morning:[
+        {name:'Inositol (Myo-Inositol + D-Chiro 40:1)',dose:'2000 mg Myo-inositol + 50 mg D-Chiro',desc:'Mejora la sensibilidad a la insulina, ayuda a regular el ciclo y la ovulación, reduce testosterona, acné, caída del cabello y antojos.'},
+        {name:'Vitamina D',dose:'2000 UI (1000–4000 UI según analítica)',desc:'Apoya el equilibrio hormonal, mejora sensibilidad a la insulina, reduce inflamación y mejora energía y estado de ánimo. Tomar con comida que contenga grasa.'},
+        {name:'Omega-3 (EPA + DHA)',dose:'1000 mg',desc:'Reduce inflamación sistémica asociada al SOP, mejora salud metabólica, piel y puede favorecer la ovulación. Tomar con el desayuno.'},
+        {name:'Probióticos',dose:'1 cápsula (según producto)',desc:'Mejora microbiota intestinal, digestión, metabolismo hormonal y reduce inflamación y acné. Idealmente en ayunas o antes del desayuno.'},
+      ],
+      noon:[
+        {name:'L-Carnitina',dose:'1000 mg',desc:'Ayuda al cuerpo a usar grasa como energía, mejora fatiga y metabolismo, útil cuando cuesta perder peso con SOP. Tomar con la comida o antes de entrenar.'},
+        {name:'Berberina (opcional) o Extracto de Canela',dose:'Berberina: 500 mg · Canela: 1000 mg',desc:'Reduce picos de glucosa, mejora sensibilidad a la insulina y puede ayudar a regular el ciclo. Tomar con la comida.'},
+        {name:'Vinagre de manzana',dose:'1 cucharada en agua',desc:'Reduce el pico de glucosa tras la comida, mejora sensibilidad a la insulina y ayuda a controlar antojos. Tomar antes de comidas con carbohidratos.'},
+      ],
+      afternoon:[
+        {name:'Inositol (segunda toma)',dose:'2000 mg Myo-inositol + 50 mg D-Chiro',desc:'Mantiene estables los niveles de insulina durante el día y apoya la regulación hormonal.'},
+        {name:'Vinagre de manzana (segunda toma)',dose:'1 cucharada en agua',desc:'Antes de comidas con carbohidratos (cena). Reduce el pico de glucosa, mejora sensibilidad a la insulina.'},
+      ],
+      night:[
+        {name:'Magnesio (glicinato o malato)',dose:'200–400 mg',desc:'Reduce estrés y ansiedad, mejora sueño, ayuda con síndrome premenstrual y sensibilidad a la insulina. Tomar antes de dormir.'},
+      ]
+    };
+    suppChecked = saved.suppChecked || {}; // {slot+idx: bool} — resets daily
+    shopChecked = saved.shopChecked || [{},{}];
+  } catch(e) {
+    pools = JSON.parse(JSON.stringify(DEFAULT_POOLS));
+    swapState = [{},{}];
+    checked = [{},{}];
+    supps = {morning:[],noon:[],afternoon:[],night:[]};
+    suppChecked = {};
+    shopChecked = saved.shopChecked || [{},{}];
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('sop_state', JSON.stringify({pools,swapState,checked,supps,suppChecked,shopChecked}));
+  } catch(e) {}
+}
+
+
+
+// ─── HELPERS ──────────────────────────────
+function getIng(week, day, mi, ii) {
+  const base = BASE_PLAN[day][mi].ings[ii];
+  const ov = swapState[week]?.[day]?.[mi]?.[ii];
+  if (ov) {
+    const item = pools[ov.t].items[ov.i];
+    if (!item) return resolveBase(base);
+    return {name:item.n, amount:ov.a||item.a, g:ov.g||item.g, type:ov.t, idx:ov.i};
+  }
+  return resolveBase(base);
+}
+function resolveBase(base) {
+  const item = pools[base.t].items[base.i];
+  if (!item) { // item deleted — fallback to first
+    const fb = pools[base.t].items[0];
+    return {name:fb.n, amount:base.a||fb.a, g:base.g||fb.g, type:base.t, idx:0};
+  }
+  return {name:item.n, amount:base.a||item.a, g:base.g||item.g, type:base.t, idx:base.i};
+}
+
+function computeMealMacros(week, day, mi) {
+  let p=0,c=0,f=0,fi=0,k=0;
+  BASE_PLAN[day][mi].ings.forEach((_,ii)=>{
+    const ing = getIng(week,day,mi,ii);
+    const item = pools[ing.type]?.items[ing.idx];
+    if(item){p+=item.p;c+=item.c;f+=item.f;fi+=item.fi;k+=item.k;}
+  });
+  return {p,c,f,fi,k};
+}
+
+// ═══════════════════════════════════════════
+// WEEK SELECTORS
+// ═══════════════════════════════════════════
+function buildWeekSels() {
+  ['hoy','compra'].forEach(screen => {
+    const el = document.getElementById('wsel-'+screen);
+    if(!el) return;
+    el.innerHTML = '';
+    WEEK_NAMES.forEach((wn,i)=>{
+      const b = document.createElement('button');
+      b.className = 'wbtn' + (i===activeWeek?' on':'');
+      b.textContent = wn;
+      b.onclick = () => {
+        activeWeek = i;
+        buildWeekSels();
+        renderMeals(); buildPlanner(); renderSuplScreen();
+      };
+      el.appendChild(b);
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+// HOY SCREEN
+// ═══════════════════════════════════════════
+function buildDaySel() {
+  const el = document.getElementById('dsel');
+  el.innerHTML = '';
+  DAYS.forEach(d=>{
+    const b=document.createElement('button');
+    b.className='dc'+(d===activeDay?' on':'');
+    b.textContent=d.substring(0,3);
+    b.onclick=()=>{activeDay=d;document.querySelectorAll('#dsel .dc').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderMeals();};
+    el.appendChild(b);
+  });
+}
+
+function renderMeals() {
+  const el=document.getElementById('meals');
+  if(!checked[activeWeek][activeDay]) checked[activeWeek][activeDay]={};
+  el.innerHTML='';
+  BASE_PLAN[activeDay].forEach((meal,mi)=>{
+    const done=checked[activeWeek][activeDay][mi]||false;
+    const macros=computeMealMacros(activeWeek,activeDay,mi);
+    const iHTML=meal.ings.map((base,ii)=>{
+      const ing=getIng(activeWeek,activeDay,mi,ii);
+      const isSw=swapState[activeWeek]?.[activeDay]?.[mi]?.[ii];
+      // detect half portion: override grams < pool default grams
+      const poolItem=pools[ing.type]?.items[ing.idx];
+      const isHalf=poolItem && ing.g && ing.g < poolItem.g;
+      return `<div class="ir${isSw?' sw':''}" onclick="openSwap(${mi},${ii})">
+        <span class="in">${ing.name}${isHalf?'<span style="font-size:9px;background:#fff3cd;color:#7a5a00;border-radius:6px;padding:1px 5px;margin-left:4px;font-weight:700">½ ración</span>':''}</span>
+        <span class="ia">${ing.amount}</span><span class="iico">🔄</span>
+      </div>`;
+    }).join('');
+    const d=document.createElement('div');d.className='mc';
+    d.innerHTML=`
+      <div class="mch" onclick="toggleBody(${mi})">
+        <span class="mem">${meal.em}</span><span class="mlb">${meal.lb}</span>
+        <span class="mkc">${macros.k} kcal</span>
+        <div class="mck${done?' on':''}" onclick="event.stopPropagation();toggleCheck(${mi})">${done?'✓':''}</div>
+      </div>
+      <div class="mb2" id="mb${mi}">
+        ${meal.water?'<div class="wt">💧 Bebe 1 vaso de agua 30 min antes</div>':''}
+        ${iHTML}
+        <div class="hint">Toca un ingrediente para cambiarlo</div>
+        <div class="macs">
+          <span class="ch p">💪${macros.p}g</span>
+          <span class="ch c">🌾${macros.c}g</span>
+          <span class="ch f">🥑${macros.f}g</span>
+          <span class="ch fi">🌿${macros.fi}g</span>
+          <span class="ch k">${macros.k}kcal</span>
+        </div>
+      </div>`;
+    el.appendChild(d);
+  });
+  updateProg();
+  // sync planner if visible
+  if(document.getElementById('s-compra').classList.contains('active')) buildPlanner();
+}
+
+function toggleBody(mi){document.getElementById('mb'+mi).classList.toggle('open');}
+function toggleCheck(mi){
+  if(!checked[activeWeek][activeDay])checked[activeWeek][activeDay]={};
+  checked[activeWeek][activeDay][mi]=!checked[activeWeek][activeDay][mi];
+  saveState(); renderMeals();
+  setTimeout(()=>{const b=document.getElementById('mb'+mi);if(b)b.classList.add('open');},30);
+}
+
+function updateProg(){
+  let t={p:0,c:0,f:0,fi:0,k:0};
+  const done=checked[activeWeek][activeDay]||{};
+  BASE_PLAN[activeDay].forEach((_,mi)=>{if(done[mi]){const m=computeMealMacros(activeWeek,activeDay,mi);t.p+=m.p;t.c+=m.c;t.f+=m.f;t.fi+=m.fi;t.k+=m.k;}});
+  const g={p:150,c:168,f:79,fi:45,k:1930};
+  ['p','c','f','fi','k'].forEach(x=>{
+    document.getElementById('p'+x).textContent=x==='k'?`${t[x]}/${g[x]} kcal`:`${t[x]}/${g[x]}g`;
+    document.getElementById('b'+x).style.width=Math.min(100,Math.round(t[x]/g[x]*100))+'%';
+  });
+}
+
+// ─── SWAP MODAL ──────────────────────────────
+// Half-portion factor per meal slot
+const HALF_PORTION_MEALS = ['des']; // desayuno uses 0.5 cereal
+function getPortionFactor(day, mi, ii) {
+  const meal = BASE_PLAN[day][mi];
+  const base = meal.ings[ii];
+  if(base.t !== 'ce') return 1;
+  // if override has grams, check ratio; if base plan has half, return 0.5
+  const poolG = pools[base.t].items[base.i]?.g || 1;
+  const slotG = base.g || poolG;
+  return slotG < poolG ? 0.5 : 1;
+}
+
+function formatAmount(item, factor) {
+  if(factor === 1) return item.a;
+  const m = item.a.match(/^(\d+)(.*)/);
+  if(!m) return item.a;
+  return Math.round(parseInt(m[1])*factor) + m[2];
+}
+
+function openSwap(mi, ii) {
+  const day = activeDay;
+  const ing = getIng(activeWeek, day, mi, ii);
+  swapCtx = {mi, ii};
+  swapSel = null;
+  const pool = pools[ing.type];
+  const factor = getPortionFactor(day, mi, ii);
+  const halfNote = factor < 1 ? ' · ½ ración (desayuno)' : '';
+  document.getElementById('swapTitle').textContent = 'Cambiar: '+ing.name;
+  document.getElementById('swapSub').textContent = pool.label+' — '+pool.items.length+' opciones'+halfNote;
+  document.getElementById('swapOpts').innerHTML = pool.items.map((item,i)=>{
+    const dispAmt = formatAmount(item, factor);
+    const dispG = Math.round((item.g||100)*factor);
+    const dispK = Math.round(item.k*factor);
+    const dispP = Math.round(item.p*factor);
+    const dispFi = Math.round(item.fi*factor);
+    return `<div class="sopt" id="so${i}" onclick="selSwap(${i})">
+      <div class="sn">${item.n} <span style="font-weight:400;color:#999;font-size:11px">(${dispAmt})</span>${item.s?'<span class="sbad">★SOP</span>':''}</div>
+      <div class="sm">💪${dispP}g · 🌿${dispFi}g · ${dispK}kcal</div>
+    </div>`;
+  }).join('');
+  document.getElementById('swapModal').classList.add('open');
+}
+
+function selSwap(i){swapSel=i;document.querySelectorAll('.sopt').forEach((el,idx)=>el.classList.toggle('sel',idx===i));}
+
+function applySwap(){
+  if(swapSel===null){toast('Selecciona una opción');return;}
+  const {mi,ii,plannerDay}=swapCtx;
+  const day=plannerDay||activeDay;
+  const base=BASE_PLAN[day][mi].ings[ii];
+  const factor=getPortionFactor(day,mi,ii);
+  const selectedItem=pools[base.t].items[swapSel];
+  const newG=selectedItem?Math.round((selectedItem.g||100)*factor):undefined;
+  const newA=selectedItem?formatAmount(selectedItem,factor):undefined;
+  if(!swapState[activeWeek][day])swapState[activeWeek][day]={};
+  if(!swapState[activeWeek][day][mi])swapState[activeWeek][day][mi]={};
+  swapState[activeWeek][day][mi][ii]={t:base.t,i:swapSel,g:newG,a:factor<1?newA:undefined};
+  closeSwap();
+  saveState();
+  if(!plannerDay){
+    renderMeals();
+    setTimeout(()=>{const b=document.getElementById('mb'+mi);if(b)b.classList.add('open');},30);
+  } else {
+    const di=DAYS.indexOf(day);
+    const inner=document.getElementById('ppd'+di);
+    if(inner)inner.innerHTML=buildPlannerDayHTML(day);
+    buildPlanner();
+  }
+  toast('✅ '+pools[base.t].items[swapSel].n);
+}
+
+function closeSwap(){document.getElementById('swapModal').classList.remove('open');swapCtx=null;swapSel=null;}
+
+// ═══════════════════════════════════════════
+// COMPRA SCREEN
+// ═══════════════════════════════════════════
+function buildPlanner(){
+  const c=document.getElementById('planner');
+  if(!c)return;
+  c.innerHTML='';
+  DAYS.forEach((day,di)=>{
+    const block=document.createElement('div');
+    block.className='plday';
+    block.innerHTML=`
+      <div class="pldh" onclick="togglePDay('ppd${di}','parr${di}')">
+        <span class="pldl">${day}</span><span class="plarr" id="parr${di}">▼</span>
+      </div>
+      <div class="plmls" id="ppd${di}">${buildPlannerDayHTML(day)}</div>`;
+    c.appendChild(block);
+  });
+}
+
+function buildPlannerDayHTML(day){
+  return BASE_PLAN[day].map((meal,mi)=>`
+    <div style="padding:5px 0;border-bottom:1px solid #f5f0eb">
+      <div style="font-size:9.5px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.4px;padding:3px 0 4px">${meal.em} ${meal.lb}</div>
+      ${meal.ings.map((_,ii)=>{
+        const ing=getIng(activeWeek,day,mi,ii);
+        const isSw=swapState[activeWeek]?.[day]?.[mi]?.[ii];
+        return `<div class="plmr">
+          <span class="plmn">${ing.name}</span>
+          <span class="plmv${isSw?' sw':''}" onclick="openSwapPlanner('${day}',${mi},${ii})">${ing.amount}</span>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+}
+
+function togglePDay(id,arrid){document.getElementById(id).classList.toggle('open');document.getElementById(arrid).classList.toggle('fl');}
+
+function openSwapPlanner(day, mi, ii){
+  // reuse swap modal but tag as planner context
+  const ing=getIng(activeWeek,day,mi,ii);
+  swapCtx={mi,ii,plannerDay:day};
+  swapSel=null;
+  const pool=pools[ing.type];
+  document.getElementById('swapTitle').textContent='Cambiar: '+ing.name;
+  document.getElementById('swapSub').textContent=pool.label+' — '+pool.items.length+' opciones';
+  document.getElementById('swapOpts').innerHTML=pool.items.map((item,i)=>
+    `<div class="sopt" id="so${i}" onclick="selSwap(${i})">
+      <div class="sn">${item.n} <span style="font-weight:400;color:#999;font-size:11px">(${item.a})</span>${item.s?'<span class="sbad">★SOP</span>':''}</div>
+      <div class="sm">💪${item.p}g · 🌾${item.c}g · 🥑${item.f}g · 🌿${item.fi}g · ${item.k}kcal</div>
+    </div>`
+  ).join('');
+  document.getElementById('swapModal').classList.add('open');
+}
+
+// unified applySwap handles both hoy and planner contexts
+
+function generateList(){
+  const tally={};
+  DAYS.forEach(day=>{
+    BASE_PLAN[day].forEach((meal,mi)=>{
+      meal.ings.forEach((_,ii)=>{
+        const ing=getIng(activeWeek,day,mi,ii);
+        const key=ing.name.toLowerCase();
+        const isUds=ing.amount.includes('uds');
+        if(!tally[key]) tally[key]={name:ing.name,type:ing.type,grams:0,isUds};
+        tally[key].grams += isUds?(parseInt(ing.amount)||1)*60:ing.g;
+      });
+    });
+  });
+  const groups={};
+  Object.values(tally).forEach(it=>{if(!groups[it.type])groups[it.type]=[];groups[it.type].push(it);});
+  const shopEl=document.getElementById('shopList');
+  shopChecked[activeWeek]={};
+  shopEl.innerHTML='';
+  TAB_KEYS.forEach(tk=>{
+    const items=groups[tk];
+    if(!items||!items.length)return;
+    const pool=pools[tk];
+    // deduplicate
+    const seen=new Set();
+    const uniq=items.filter(it=>{if(seen.has(it.name.toLowerCase()))return false;seen.add(it.name.toLowerCase());return true;});
+    const block=document.createElement('div');block.className='catb';
+    const iHTML=uniq.map((it,i)=>{
+      const key=`${tk}-${i}`;
+      const qty=it.isUds?`${Math.round(it.grams/60)} uds`:it.grams>=1000?`${(it.grams/1000).toFixed(1)} kg`:`${it.grams} g`;
+      return `<div class="shr" onclick="toggleShop('${key}',this)">
+        <div class="shck" id="sc${key}"></div>
+        <span class="shnm" id="sn${key}">${it.name}</span>
+        <span class="shqt">${qty}</span>
+      </div>`;
+    }).join('');
+    block.innerHTML=`<div class="cath" style="background:${pool.bg}">${pool.label}</div><div class="catitems">${iHTML}</div>`;
+    shopEl.appendChild(block);
+  });
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='block';
+}
+
+function toggleShop(key,row){
+  shopChecked[activeWeek][key]=!shopChecked[activeWeek][key];
+  document.getElementById('sc'+key).classList.toggle('on',shopChecked[activeWeek][key]);
+  document.getElementById('sc'+key).textContent=shopChecked[activeWeek][key]?'✓':'';
+  document.getElementById('sn'+key).classList.toggle('x',shopChecked[activeWeek][key]);
+  saveState();
+}
+
+function backToPlanner(){document.getElementById('step1').style.display='block';document.getElementById('step2').style.display='none';}
+
+function copyList(){
+  let txt=`🛒 Lista de la compra — Plan SOP (${WEEK_NAMES[activeWeek]})\n\n`;
+  document.querySelectorAll('.catb').forEach(b=>{
+    txt+=b.querySelector('.cath').textContent.trim()+'\n';
+    b.querySelectorAll('.shr').forEach(r=>{txt+=`  · ${r.querySelector('.shnm').textContent}  ${r.querySelector('.shqt').textContent}\n`;});
+    txt+='\n';
+  });
+  navigator.clipboard.writeText(txt).then(()=>toast('📋 Copiada')).catch(()=>toast('Selecciona y copia'));
+}
+
+// ═══════════════════════════════════════════
+// INTERCAMBIOS SCREEN
+// ═══════════════════════════════════════════
+function buildInterTabs(){
+  const el=document.getElementById('itabs');el.innerHTML='';
+  TAB_KEYS.forEach(tk=>{
+    const b=document.createElement('button');
+    b.className='itab'+(tk===activeTab?' on':'');
+    const words=pools[tk].label.split(' ');
+    b.textContent=words.slice(1).join(' ');
+    b.onclick=()=>{activeTab=tk;document.querySelectorAll('.itab').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderInterContent();};
+    el.appendChild(b);
+  });
+}
+
+function renderInterContent(){
+  const pool=pools[activeTab];
+  const c=document.getElementById('icontent');
+  const rowsHTML=pool.items.map((item,i)=>`
+    <div class="erow">
+      <input class="ei ei-name" value="${item.n}" onchange="updateItem('${activeTab}',${i},'n',this.value)" title="Nombre">
+      <input class="ei ei-qty" value="${item.a}" onchange="updateItem('${activeTab}',${i},'a',this.value)" style="color:${pool.color}" title="Cantidad (ej: 200 g)">
+      <input class="ei ei-num" value="${item.p}" onchange="updateItem('${activeTab}',${i},'p',+this.value)" style="color:var(--rose)" title="Proteína g">
+      <input class="ei ei-num" value="${item.fi}" onchange="updateItem('${activeTab}',${i},'fi',+this.value)" style="color:var(--sage)" title="Fibra g">
+      <input class="ei ei-num" value="${item.k}" onchange="updateItem('${activeTab}',${i},'k',+this.value)" title="Kcal">
+      <button class="ei-star${item.s?' on':''}" onclick="toggleStar('${activeTab}',${i})" title="★ SOP">${item.s?'★':'☆'}</button>
+      <button class="del-btn" onclick="deleteItem('${activeTab}',${i})" title="Eliminar">×</button>
+    </div>`).join('');
+  c.innerHTML=`
+    <div class="iinfo" style="background:${pool.bg};color:${pool.color}">${pool.label} · ${pool.items.length} ingredientes</div>
+    <div class="itable">
+      <div class="ith" style="background:${pool.color}">
+        <div style="flex:2">Fuente</div>
+        <div style="flex:1.2;text-align:center">Cantidad</div>
+        <div style="flex:1;text-align:center">Prot</div>
+        <div style="flex:1;text-align:center">Fibra</div>
+        <div style="flex:1;text-align:center">Kcal</div>
+        <div style="width:54px"></div>
+      </div>
+      ${rowsHTML}
+      <div class="add-row">
+        <input class="add-inp" id="add-n" placeholder="Nombre" style="flex:2;min-width:100px">
+        <input class="add-inp" id="add-a" placeholder="Cantidad" style="width:80px">
+        <input class="add-inp" id="add-p" placeholder="P" style="width:42px" type="number" min="0">
+        <input class="add-inp" id="add-fi" placeholder="Fi" style="width:42px" type="number" min="0">
+        <input class="add-inp" id="add-k" placeholder="Kcal" style="width:52px" type="number" min="0">
+        <button class="add-btn" onclick="addItem()">+ Añadir</button>
+      </div>
+    </div>
+    <div class="inote">
+      ★ = especialmente recomendado para SOP · 
+      🫙 Canela → sensibilidad insulina · 
+      🐠 Omega-3 (nueces, chía, lino) → antiinflamatorio · 
+      🫘 Legumbre + cereal = proteína completa
+    </div>`;
+}
+
+function updateItem(tk,i,field,val){
+  pools[tk].items[i][field]=val;
+  if(field==='a'){const m=val.match(/(\d+)/);if(m)pools[tk].items[i].g=parseInt(m[1]);}
+  saveState(); renderMeals(); renderInterContent();
+}
+
+function toggleStar(tk,i){pools[tk].items[i].s=!pools[tk].items[i].s;saveState();renderInterContent();}
+
+function deleteItem(tk,i){
+  if(pools[tk].items.length<=1){toast('Mínimo 1 ingrediente');return;}
+  pools[tk].items.splice(i,1);
+  saveState();renderInterContent();renderMeals();toast('Eliminado');
+}
+
+function addItem(){
+  const n=document.getElementById('add-n').value.trim();
+  const a=document.getElementById('add-a').value.trim()||'100 g';
+  const p=parseFloat(document.getElementById('add-p').value)||0;
+  const fi=parseFloat(document.getElementById('add-fi').value)||0;
+  const k=parseFloat(document.getElementById('add-k').value)||0;
+  if(!n){toast('Escribe un nombre');return;}
+  const m=a.match(/(\d+)/);const g=m?parseInt(m[1]):100;
+  pools[activeTab].items.push({n,a,g,p,c:0,f:0,fi,k,s:false});
+  saveState();renderInterContent();buildInterTabs();toast('✅ '+n+' añadido');
+}
+
+// ═══════════════════════════════════════════
+// SUPLEMENTOS SCREEN
+// ═══════════════════════════════════════════
+function renderSuplScreen(){
+  const el=document.getElementById('supl-slots');
+  if(!el)return;
+  el.innerHTML='';
+  // Progress
+  let total=0,done=0;
+  Object.values(supps).forEach(arr=>{total+=arr.length;arr.forEach((_,i2)=>{});});
+  Object.entries(SLOT_META).forEach(([slot])=>{(supps[slot]||[]).forEach((_,i)=>{if(suppChecked[slot+i])done++;});});
+  const pct=total?Math.round(done/total*100):0;
+  const pf=document.getElementById('supl-prog-fill');
+  const pt=document.getElementById('supl-prog-txt');
+  if(pf)pf.style.width=pct+'%';
+  if(pt)pt.textContent=done+' / '+total+' tomados';
+
+  Object.entries(SLOT_META).forEach(([slot,meta])=>{
+    const items=supps[slot]||[];
+    const block=document.createElement('div');block.className='sup-slot card';
+    const bodyId='sb-'+slot;
+    const checkedCount=items.filter((_,i)=>suppChecked[slot+i]||false).length;
+    const itemsHTML=items.length===0
+      ?'<div style="font-size:12px;color:#ccc;padding:8px 0;text-align:center">Sin suplementos — pulsa + para añadir</div>'
+      :items.map((s,i)=>{
+        const ck=suppChecked[slot+i]||false;
+        return `<div class="sup-item">
+          <div class="sup-chk${ck?' on':''}" onclick="toggleSuppCheck('${slot}',${i})">${ck?'✓':''}</div>
+          <div class="sup-info">
+            <div class="sup-name">${s.name}</div>
+            <div class="sup-dose">${s.dose}</div>
+            ${s.desc?`<div class="sup-desc">${s.desc}</div>`:''}
+          </div>
+          <button class="sup-edit-btn" onclick="editSupp('${slot}',${i})">✏️</button>
+          <button class="sup-del-btn" onclick="deleteSupp('${slot}',${i})">×</button>
+        </div>`;
+      }).join('');
+    block.innerHTML=`
+      <div class="sup-slot-hdr" onclick="toggleSuppSlot('${bodyId}')">
+        <span class="sup-slot-ico">${meta.em}</span>
+        <span class="sup-slot-lbl">${meta.lbl}</span>
+        <span class="sup-slot-cnt">${checkedCount}/${items.length}</span>
+      </div>
+      <div class="sup-slot-body open" id="${bodyId}">
+        ${itemsHTML}
+        <button class="add-sup-btn" onclick="openSuppModal('${slot}')">+ Añadir suplemento</button>
+      </div>`;
+    el.appendChild(block);
+  });
+}
+
+function toggleSuppSlot(id){document.getElementById(id).classList.toggle('open');}
+
+function toggleSuppCheck(slot,i){
+  const key=slot+i;
+  suppChecked[key]=!suppChecked[key];
+  saveState();renderSuplScreen();
+}
+
+function resetSuppChecks(){
+  suppChecked={};
+  saveState();renderSuplScreen();toast('✅ Checklist reiniciado');
+}
+
+function deleteSupp(slot,i){
+  supps[slot].splice(i,1);
+  saveState();renderSuplScreen();toast('Eliminado');
+}
+
+// Supp modal
+let suppEditSlot=null;
+function openSuppModal(slot){
+  suppEditSlot=slot; suppEditIdx=null;
+  document.getElementById('suppModalTitle').textContent='Añadir suplemento';
+  document.getElementById('sform-name').value='';
+  document.getElementById('sform-dose').value='';
+  document.getElementById('sform-desc').value='';
+  document.querySelectorAll('.slot-chip').forEach(c=>{c.classList.toggle('on',c.dataset.slot===slot);});
+  document.getElementById('suppModal').classList.add('open');
+}
+
+function editSupp(slot,i){
+  suppEditSlot=slot; suppEditIdx=i;
+  const s=supps[slot][i];
+  document.getElementById('suppModalTitle').textContent='Editar suplemento';
+  document.getElementById('sform-name').value=s.name;
+  document.getElementById('sform-dose').value=s.dose;
+  document.getElementById('sform-desc').value=s.desc||'';
+  document.querySelectorAll('.slot-chip').forEach(c=>{c.classList.toggle('on',c.dataset.slot===slot);});
+  document.getElementById('suppModal').classList.add('open');
+}
+
+function closeSuppModal(){document.getElementById('suppModal').classList.remove('open');}
+
+function toggleSlotChip(el){el.classList.toggle('on');}
+
+function saveSuppForm(){
+  const name=document.getElementById('sform-name').value.trim();
+  const dose=document.getElementById('sform-dose').value.trim();
+  const desc=document.getElementById('sform-desc').value.trim();
+  const slots=[...document.querySelectorAll('.slot-chip.on')].map(c=>c.dataset.slot);
+  if(!name){toast('Escribe el nombre');return;}
+  if(!dose){toast('Escribe la dosis');return;}
+  if(!slots.length){toast('Elige al menos un momento');return;}
+  const obj={name,dose,desc};
+  if(suppEditIdx!==null){
+    // editing — remove from old slot, add to new slots
+    supps[suppEditSlot].splice(suppEditIdx,1);
+  }
+  slots.forEach(sl=>{
+    if(!supps[sl])supps[sl]=[];
+    supps[sl].push({...obj});
+  });
+  closeSuppModal();
+  saveState();renderSuplScreen();toast('✅ '+name);
+}
+
+// ═══════════════════════════════════════════
+// RANDOMIZE & CLEAR
+// ═══════════════════════════════════════════
+function clearWeek(from){
+  swapState[activeWeek]={};
+  checked[activeWeek]={};
+  shopChecked[activeWeek]={};
+  saveState();
+  renderMeals();
+  buildPlanner();
+  // reset to step1 if in compra
+  document.getElementById('step1').style.display='block';
+  document.getElementById('step2').style.display='none';
+  toast('🗑 Semana '+(activeWeek+1)+' limpiada');
+}
+
+// ═══════════════════════════════════════════
+// PDF EXPORT
+// ═══════════════════════════════════════════
+function exportPDF(){
+  // Build a printable page with jsPrint trick via new window
+  const weekName = ['Semana 1','Semana 2'][activeWeek];
+  let rows='';
+  document.querySelectorAll('.catb').forEach(block=>{
+    const cat=block.querySelector('.cath').textContent.trim();
+    rows+=`<tr><td colspan="3" style="background:#f5f0eb;font-weight:700;padding:8px 10px;font-size:13px">${cat}</td></tr>`;
+    block.querySelectorAll('.shr').forEach(r=>{
+      const checked=r.querySelector('.shck').classList.contains('on');
+      const name=r.querySelector('.shnm').textContent;
+      const qty=r.querySelector('.shqt').textContent;
+      rows+=`<tr style="${checked?'opacity:.4;':''}" >
+        <td style="padding:6px 10px;width:28px;text-align:center">${checked?'☑':'☐'}</td>
+        <td style="padding:6px 10px;${checked?'text-decoration:line-through;color:#999;':''}">${name}</td>
+        <td style="padding:6px 10px;text-align:right;font-weight:600;color:#555">${qty}</td>
+      </tr>`;
+    });
+  });
+  const now=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>Lista compra SOP ${weekName}</title>
+  <style>
+    body{font-family:'Helvetica Neue',Arial,sans-serif;margin:0;padding:24px;color:#1a1a2e;font-size:14px;}
+    h1{font-size:22px;color:#d94f6e;margin-bottom:4px;}
+    .sub{font-size:12px;color:#888;margin-bottom:20px;}
+    table{width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden;}
+    tr{border-bottom:1px solid #eee;}
+    @media print{body{padding:16px;}button{display:none!important;}}
+  </style></head><body>
+  <h1>🛒 Lista de la compra · Plan SOP</h1>
+  <div class="sub">${weekName} · Generada el ${now}</div>
+  <table>${rows}</table>
+  <br><button onclick="window.print()" style="padding:10px 20px;background:#4a7c59;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer">🖨 Imprimir / Guardar PDF</button>
+  </body></html>`;
+  const win=window.open('','_blank');
+  if(win){win.document.write(html);win.document.close();}
+  else toast('Permite ventanas emergentes para exportar PDF');
+}
+
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
+function nav(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(id==='inter'){buildInterTabs();renderInterContent();}
+  if(id==='compra'){buildPlanner();}
+  if(id==='supl'){renderSuplScreen();}
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2200);
+}
+
+// ═══════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════
+// Auto-reset supp checklist daily
+(function(){
+  const today=new Date().toDateString();
+  const lastDate=localStorage.getItem('sop_supl_date');
+  if(lastDate!==today){suppChecked={};localStorage.setItem('sop_supl_date',today);}
+})();
+loadState();
+buildWeekSels();
+buildDaySel();
+renderMeals();
+renderSuplScreen();
+</script>
+</body>
+</html>
